@@ -1,0 +1,10 @@
+default_model: "fast_demo"
+models:
+  fast_demo:
+    provider: "openrouter"
+    model_name: "gpt-4.1-mini"
+    temperature: 0.3
+  quality:
+    provider: "openrouter"
+    model_name: "gpt-4.1"
+    temperature: 0.2

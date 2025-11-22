@@ -1,0 +1,20 @@
+<div class="panel-header">
+  <div>
+    <div class="section-title">Sources</div>
+    <h3>{{ sources?.length || 0 }} citations</h3>
+  </div>
+  <span class="pill">News + Docs</span>
+</div>
+<div class="source-list" *ngIf="sources?.length; else empty">
+  <a *ngFor="let item of sources" class="source card" [href]="item.url" target="_blank">
+    <div class="meta">
+      <span class="pill">{{ item.source }}</span>
+      <span>{{ item.published_at | date: "MMM d" }}</span>
+    </div>
+    <div class="title">{{ item.title }}</div>
+    <div class="snippet">{{ item.snippet }}</div>
+  </a>
+</div>
+<ng-template #empty>
+  <div class="muted">No sources yet. Ask the copilot for news or official docs.</div>
+</ng-template>

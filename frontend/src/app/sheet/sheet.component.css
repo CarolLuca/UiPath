@@ -1,0 +1,47 @@
+.sheet-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-grid {
+  overflow: auto;
+  max-height: 60vh;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 6px;
+  text-align: left;
+  min-width: 90px;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-soft);
+  z-index: 1;
+}
+
+td.selected {
+  outline: 2px solid var(--accent);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.editor {
+  padding: 10px;
+}
+
+.editor-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+}

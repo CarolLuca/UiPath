@@ -1,0 +1,18 @@
+<div class="card">
+  <div class="panel-header">
+    <div>
+      <div class="section-title">Models</div>
+      <h3>Choose profile</h3>
+    </div>
+    <span class="pill">Local config</span>
+  </div>
+  <div class="profiles">
+    <label *ngFor="let profile of modelProfiles" class="profile card">
+      <input type="radio" name="model" [value]="profile.name" [(ngModel)]="selected" />
+      <div>
+        <div class="name">{{ profile.name }}</div>
+        <div class="desc">{{ profile.model }} — {{ profile.description }}</div>
+      </div>
+    </label>
+  </div>
+</div>

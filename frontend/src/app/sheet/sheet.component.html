@@ -1,0 +1,33 @@
+<div class="sheet-wrapper">
+  <div class="sheet-grid" *ngIf="grid.length">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th *ngFor="let col of grid[0]; let c = index">{{ indexToColumn(c + 1) }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of grid; let r = index">
+          <th>{{ r + 1 }}</th>
+          <td
+            *ngFor="let cell of row; let c = index"
+            [class.selected]="selected.row === r + 1 && selected.col === c + 1"
+            (click)="selectCell(r + 1, c + 1)"
+          >
+            {{ cell }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="editor card">
+    <div class="section-title">Cell editor</div>
+    <div class="editor-row">
+      <div class="pill">{{ indexToColumn(selected.col) }}{{ selected.row }}</div>
+      <input [(ngModel)]="editValue" />
+      <button (click)="saveCell()">Update</button>
+    </div>
+  </div>
+</div>

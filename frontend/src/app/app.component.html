@@ -1,0 +1,17 @@
+<div class="app-shell">
+  <header class="app-header card">
+    <div class="brand">
+      <div class="pill">Internal</div>
+      <h1>Equity Copilot</h1>
+    </div>
+    <nav [class.mobile-open]="navOpen">
+      <a routerLink="/workspace" routerLinkActive="active">Workspace</a>
+      <a routerLink="/news" routerLinkActive="active">News</a>
+      <a routerLink="/settings" routerLinkActive="active">Settings</a>
+    </nav>
+    <button class="secondary" (click)="toggleNav()">Menu</button>
+  </header>
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

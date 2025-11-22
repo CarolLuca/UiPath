@@ -1,0 +1,19 @@
+<div class="chat-window">
+  <div class="chat-list">
+    <div *ngFor="let msg of messages" [class.user]="msg.role === 'user'" class="chat-bubble card">
+      <div class="role">{{ msg.role }}</div>
+      <p>{{ msg.content }}</p>
+    </div>
+  </div>
+  <div class="quick-row">
+    <button class="secondary" (click)="quickPrompt('Analyze ASML and compute the FOS')">ASML overview</button>
+    <button class="secondary" (click)="quickPrompt('Create a valuation what-if with revenue +8% and margin +1%')">
+      What-if
+    </button>
+    <button class="secondary" (click)="quickPrompt('Fill missing P/E and sector for my sheet')">Fill sheet</button>
+  </div>
+  <div class="input-row">
+    <textarea [(ngModel)]="draft" placeholder="Ask about a company, news, or a what-if scenario" rows="3"></textarea>
+    <button (click)="send()" [disabled]="sending">Send</button>
+  </div>
+</div>

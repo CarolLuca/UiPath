@@ -1,0 +1,8 @@
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  width: 200px;
+}

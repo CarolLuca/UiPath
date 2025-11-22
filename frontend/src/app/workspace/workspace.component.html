@@ -1,0 +1,52 @@
+<div class="workspace-toolbar card" *ngIf="selectedWorkbook">
+  <div class="left">
+    <div class="section-title">Workbook</div>
+    <select [(ngModel)]="selectedWorkbook" (ngModelChange)="selectWorkbook($event)">
+      <option *ngFor="let wb of workbooks" [ngValue]="wb">{{ wb.name }}</option>
+    </select>
+  </div>
+  <div class="right">
+    <button class="secondary" (click)="createDefaultWorkbook()">New workbook</button>
+  </div>
+</div>
+
+<div class="workspace grid grid-3" *ngIf="selectedWorkbook">
+  <section class="card chat-panel">
+    <div class="panel-header">
+      <div>
+        <div class="section-title">Chat Copilot</div>
+        <h3>Discuss & populate sheets</h3>
+      </div>
+      <span class="pill">LLM + tools</span>
+    </div>
+    <app-chat
+      [workbookId]="selectedWorkbook?.id"
+      [sheetName]="selectedSheet?.name"
+      (responded)="handleChatResponse($event)"
+    ></app-chat>
+  </section>
+
+  <section class="card sheet-panel">
+    <div class="panel-header">
+      <div>
+        <div class="section-title">Sheet</div>
+        <h3>{{ selectedSheet?.name || "Select sheet" }}</h3>
+      </div>
+      <button class="secondary" (click)="selectedSheet = selectedWorkbook?.sheets[0]">Reload</button>
+    </div>
+    <app-sheet
+      [workbookId]="selectedWorkbook?.id"
+      [sheet]="selectedSheet"
+      (sheetChange)="handleSheetChange($event)"
+    ></app-sheet>
+  </section>
+
+  <section class="side-panel grid">
+    <div class="card">
+      <app-fos-panel [data]="fosData"></app-fos-panel>
+    </div>
+    <div class="card">
+      <app-sources-panel [sources]="sources"></app-sources-panel>
+    </div>
+  </section>
+</div>

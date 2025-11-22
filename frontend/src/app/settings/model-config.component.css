@@ -1,0 +1,20 @@
+.profiles {
+  display: grid;
+  gap: 10px;
+}
+
+.profile {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--border);
+}
+
+.name {
+  font-weight: 700;
+}
+
+.desc {
+  color: var(--muted);
+}

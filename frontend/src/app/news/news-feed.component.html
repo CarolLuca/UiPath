@@ -1,0 +1,23 @@
+<div class="card">
+  <div class="panel-header">
+    <div>
+      <div class="section-title">News explorer</div>
+      <h3>{{ query }}</h3>
+    </div>
+    <app-news-filters (queryChange)="applyFilters($event)"></app-news-filters>
+  </div>
+  <div class="list" *ngIf="items.length; else empty">
+    <div class="news card" *ngFor="let item of items">
+      <div class="meta">
+        <span class="pill">{{ item.source }}</span>
+        <span>{{ item.published_at | date: "shortDate" }}</span>
+      </div>
+      <div class="title">{{ item.title }}</div>
+      <div class="snippet">{{ item.snippet }}</div>
+      <a [href]="item.url" target="_blank">Open</a>
+    </div>
+  </div>
+  <ng-template #empty>
+    <div class="muted">No news for this query yet.</div>
+  </ng-template>
+</div>
